@@ -1,0 +1,281 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZARK | Memory Trials</title>
+    <link rel="stylesheet" href="FInalsGame.css">
+</head>
+<body>
+
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+
+    <main class="app-shell">
+
+        <header class="topbar">
+            <a class="brand" href="#">
+                <span class="brand-mark">Z</span>
+                <span>ZARK <small>MEMORY TRIALS</small></span>
+            </a>
+
+            <div class="top-status">
+                <span class="status-dot"></span>
+                MEMORY PROTOCOL ACTIVE
+            </div>
+        </header>
+
+        <section id="menuScreen" class="screen menu-screen">
+
+            <div class="hero-copy">
+                <p class="eyebrow">THE CHALLENGE BEGINS HERE</p>
+
+                <h1>TEST YOUR<br><span>MEMORY.</span></h1>
+
+                <p class="intro">
+                    Three trials. Increasing difficulty. One chance to prove your focus.
+                    Find every matching pair before time runs out.
+                </p>
+
+                <div class="menu-actions">
+                    <button id="startBtn" class="btn btn-primary">
+                        START GAME <span>→</span>
+                    </button>
+
+                    <button id="howBtn" class="btn btn-quiet">
+                        HOW TO PLAY
+                    </button>
+                </div>
+
+                <div class="trial-preview">
+                    <div>
+                        <strong>03</strong>
+                        <span>TRIALS</span>
+                    </div>
+
+                    <div>
+                        <strong>36</strong>
+                        <span>TOTAL CARDS</span>
+                    </div>
+
+                    <div>
+                        <strong>2</strong>
+                        <span>CARDS PER TURN</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-art">
+                <div class="orbit orbit-a"></div>
+                <div class="orbit orbit-b"></div>
+
+                <div class="floating-card card-back card-back-one">
+                    <span>?</span>
+                </div>
+
+                <div class="floating-card card-back card-back-two">
+                    <span>?</span>
+                </div>
+
+                <div class="floating-card card-face">
+                    <span>◆</span>
+                </div>
+
+                <div class="art-caption">
+                    <span class="caption-line"></span>
+                    REMEMBER. MATCH. SURVIVE.
+                </div>
+            </div>
+
+        </section>
+
+        <section id="difficultyScreen" class="screen compact-screen hidden">
+
+            <p class="eyebrow">STEP 01 / PREPARE YOURSELF</p>
+
+            <h2>CHOOSE YOUR <span>DIFFICULTY</span></h2>
+
+            <p class="section-subtitle">
+                The clock is your enemy. Choose wisely.
+            </p>
+
+            <div class="difficulty-grid">
+
+                <button class="difficulty-card" data-difficulty="easy">
+                    <span class="difficulty-icon">◌</span>
+                    <strong>EASY</strong>
+                    <span class="difficulty-time">+10 SECONDS</span>
+                    <small>A little more time to think.</small>
+                </button>
+
+                <button class="difficulty-card selected" data-difficulty="medium">
+                    <span class="difficulty-icon">◈</span>
+                    <strong>MEDIUM</strong>
+                    <span class="difficulty-time">STANDARD TIME</span>
+                    <small>The original challenge.</small>
+                </button>
+
+                <button class="difficulty-card" data-difficulty="hard">
+                    <span class="difficulty-icon">✦</span>
+                    <strong>HARD</strong>
+                    <span class="difficulty-time">−10 SECONDS</span>
+                    <small>For a sharp memory.</small>
+                </button>
+
+            </div>
+
+            <div class="screen-actions">
+                <button id="backToMenuBtn" class="btn btn-quiet">
+                    ← BACK
+                </button>
+
+                <button id="beginBtn" class="btn btn-primary">
+                    BEGIN TRIAL <span>→</span>
+                </button>
+            </div>
+
+        </section>
+
+        <section id="gameScreen" class="screen game-screen hidden">
+
+            <div class="game-heading">
+                <div>
+                    <p class="eyebrow" id="levelEyebrow">TRIAL 01</p>
+                    <h2 id="levelName">TRIAL OF RECALL</h2>
+                </div>
+
+                <button id="gameMenuBtn" class="btn btn-quiet small-btn">
+                    MAIN MENU
+                </button>
+            </div>
+
+            <div class="stats-grid">
+
+                <div class="stat-box">
+                    <span>TIME LEFT</span>
+                    <strong id="timer">60</strong>
+                    <small>SECONDS</small>
+                </div>
+
+                <div class="stat-box">
+                    <span>YOUR SCORE</span>
+                    <strong id="score">0</strong>
+                    <small>POINTS</small>
+                </div>
+
+                <div class="stat-box">
+                    <span>MOVES</span>
+                    <strong id="moves">0</strong>
+                    <small>ATTEMPTS</small>
+                </div>
+
+                <div class="stat-box">
+                    <span>MATCHES</span>
+                    <strong id="matches">0 / 4</strong>
+                    <small>PAIRS FOUND</small>
+                </div>
+
+            </div>
+
+            <div class="progress-row">
+                <span>LEVEL PROGRESS</span>
+
+                <div class="progress-track">
+                    <div id="progressFill"></div>
+                </div>
+
+                <span id="progressPercent">0%</span>
+            </div>
+
+            <div id="cardGrid" class="card-grid"></div>
+
+            <div class="game-footer">
+                <span>
+                    <i class="legend-dot"></i>
+                    Select two cards to find a pair
+                </span>
+
+                <span id="difficultyLabel">MEDIUM MODE</span>
+            </div>
+
+        </section>
+
+        <section id="resultScreen" class="screen result-screen hidden">
+
+            <div id="resultIcon" class="result-icon">✓</div>
+
+            <p id="resultEyebrow" class="eyebrow">
+                TRIAL COMPLETE
+            </p>
+
+            <h2 id="resultTitle">WELL DONE.</h2>
+
+            <p id="resultMessage" class="section-subtitle">
+                You completed the trial.
+            </p>
+
+            <div class="result-score">
+                <span>TOTAL SCORE</span>
+                <strong id="resultScore">0</strong>
+                <small>POINTS</small>
+            </div>
+
+            <div id="resultDetails" class="result-details"></div>
+
+            <div class="screen-actions centered">
+
+                <button id="resultMenuBtn" class="btn btn-quiet">
+                    MAIN MENU
+                </button>
+
+                <button id="resultPrimaryBtn" class="btn btn-primary">
+                    NEXT LEVEL →
+                </button>
+
+            </div>
+
+        </section>
+
+        <footer class="site-footer">
+            <span>© ZARK MEMORY TRIALS</span>
+            <span>FOCUS IS YOUR GREATEST WEAPON.</span>
+        </footer>
+
+    </main>
+
+    <div id="howModal" class="modal hidden" role="dialog" aria-modal="true">
+
+        <div class="modal-panel">
+
+            <button id="closeHowBtn" class="modal-close">×</button>
+
+            <p class="eyebrow">PLAYER GUIDE</p>
+
+            <h2>HOW TO PLAY</h2>
+
+            <ol>
+                <li>Choose Easy, Medium, or Hard difficulty.</li>
+                <li>Flip two cards at a time to reveal their symbols.</li>
+                <li>Matching cards stay revealed. Mismatched cards flip back.</li>
+                <li>Earn 100 points for a match. Lose 10 points for a mismatch.</li>
+                <li>Finish all pairs before the timer reaches zero to advance.</li>
+            </ol>
+
+            <p class="modal-note">
+                Each completed level awards 250 bonus points.
+                Complete all three levels for an additional 500 points.
+            </p>
+
+            <button id="gotItBtn" class="btn btn-primary full-btn">
+                GOT IT
+            </button>
+
+        </div>
+
+    </div>
+
+    <script src="FinalsGame.js"></script>
+
+</body>
+</html>
